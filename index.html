@@ -15,6 +15,13 @@ input{width:90%;padding:13px;border-radius:10px;border:1px solid #444;background
 .btn2{background:#222;color:#c084fc;border:1px solid #a855f7;padding:10px 20px;border-radius:10px;margin-top:10px}
 img{width:130px;height:130px;border-radius:50%;border:3px solid #a855f7;object-fit:cover}
 .footer{color:#fff;font-size:18px;font-weight:bold;padding:20px}
+/* النافذة الصغيرة */
+#popup{position:fixed;bottom:20px;left:15px;right:15px;background:#fff;color:#111;border-radius:15px;padding:15px;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:999;text-align:right}
+#popup b{font-size:16px}
+#popup p{font-size:13px;color:#555;margin:5px 0 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn{border:0;padding:10px 15px;border-radius:10px;font-weight:bold;font-size:15px}
+.yes{background:#a855f7;color:#fff}
+.no{background:#eee;color:#333;margin-right:10px}
 </style>
 </head>
 <body>
@@ -29,6 +36,8 @@ img{width:130px;height:130px;border-radius:50%;border:3px solid #a855f7;object-f
 <br>
 <button class="btn" onclick="download()">تحميل الآن 🚀</button>
 <br>
+<button class="btn2" onclick="checkClipboard()">📋 فحص الحافظة الآن</button>
+<br>
 <button class="btn2" onclick="document.getElementById('link').value=''">مسح الرابط</button>
 </div>
 <div class="card">
@@ -36,12 +45,49 @@ img{width:130px;height:130px;border-radius:50%;border:3px solid #a855f7;object-f
 <p>جوجوتسو كايسن - Jujutsu Kaisen</p>
 </div>
 <p class="footer">من صنع المطور 𝑶𝑴𝑨𝑹 𝑲.𝑯 👑</p>
+
+<!-- الإعلان الصغير -->
+<div id="popup">
+<b>🔔 تم اكتشاف رابط فيديو!</b>
+<p id="popupLink">...</p>
+<button class="pbtn yes" onclick="yesDownload()">نعم، تحميل ✅</button>
+<button class="pbtn no" onclick="hidePopup()">لا، شكراً</button>
+</div>
+
 <script>
+let foundLink = "";
 function download(){
 let l=document.getElementById('link').value;
 if(!l){alert('الصق الرابط أولاً!');return;}
 window.open('https://saveinsta.app/?url='+encodeURIComponent(l),'_blank');
 }
+function showPopup(link){
+foundLink = link;
+document.getElementById('popupLink').innerText = link;
+document.getElementById('popup').style.display = 'block';
+document.getElementById('link').value = link;
+}
+function hidePopup(){ document.getElementById('popup').style.display='none'; }
+function yesDownload(){ hidePopup(); download(); }
+
+async function checkClipboard(){
+try{
+let text = await navigator.clipboard.readText();
+if(text && text.includes('instagram.com')){
+showPopup(text);
+}else{
+alert('لم نجد رابط انستقرام في الحافظة. انسخ الرابط أولاً ثم اضغط هنا.');
+}
+}catch(e){
+alert('اضغط "السماح" للوصول للحافظة، أو الصق الرابط يدوياً.');
+}
+}
+// يفحص تلقائياً عندما ترجع للتطبيق
+window.addEventListener('focus', ()=>{ setTimeout(checkClipboard, 500); });
+document.addEventListener('click', ()=>{ 
+  // أول ضغطة في التطبيق تفحص الحافظة
+  if(!window.checkedOnce){ window.checkedOnce=true; checkClipboard(); }
+}, {once:true});
 </script>
 </body>
 </html>
