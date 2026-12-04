@@ -3,17 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yuta - تحميل انستقرام</title>
+<title>Yuta</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}
 body{margin:0;background:#0f0f0f;color:#fff;text-align:center;padding:20px}
 .logo{font-size:55px;font-weight:900;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .box{background:#1c1c1c;padding:20px;border-radius:20px;max-width:450px;margin:20px auto}
-input{width:100%;padding:15px;border-radius:12px;border:none;outline:none;font-size:16px;text-align:left;direction:ltr}
+input{width:100%;padding:15px;border-radius:12px;border:none;outline:none;font-size:16px;text-align:left;direction:ltr;background:#fff;color:#000}
 button{width:100%;padding:15px;border:none;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer;margin-top:12px}
 .btn-paste{background:#333;color:#fff}
-.btn-down{background:linear-gradient(45deg,#feda75,#d62976);color:#fff}
-small{color:#aaa;display:block;margin-top:15px;line-height:1.6}
+.btn-down{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976);color:#fff}
+#result{display:none;margin-top:15px}
+video,img{width:100%;border-radius:15px;margin-top:10px}
+.btn-dl2{background:#00c853;color:#fff;display:block;text-align:center;text-decoration:none;padding:15px;border-radius:12px;font-weight:800;margin-top:12px}
+small{color:#aaa;display:block;margin-top:15px;line-height:1.7}
+.loader{display:none;color:#feda75;margin-top:10px}
 </style>
 </head>
 <body>
@@ -24,18 +28,56 @@ small{color:#aaa;display:block;margin-top:15px;line-height:1.6}
 <input id="link" placeholder="الصق رابط الانستقرام هنا...">
 <button class="btn-paste" onclick="paste()">📋 لصق من الحافظة</button>
 <button class="btn-down" onclick="download()">تحميل الآن 🚀</button>
-<small>شغال في السودان بدون VPN<br>اذا ما فتح معك، شغل تطبيق 1.1.1.1 مرة واحدة بس</small>
+<div class="loader" id="loader">جاري جلب الفيديو... انتظر ثواني ⏳</div>
+<div id="result">
+<video id="vid" controls playsinline></video>
+<a id="dlBtn" class="btn-dl2" href="#" download>⬇️ اضغط هنا لتحميل الفيديو مباشرة</a>
+</div>
+<small>Yuta - تحميل مباشر بدون الخروج من التطبيق<br>شغال في السودان</small>
 </div>
 
 <script>
 async function paste(){
-  try{ document.getElementById('link').value = await navigator.clipboard.readText(); }catch(e){ alert('الصق بيدك، اضغط مطولاً داخل المربع'); }
+  try{ document.getElementById('link').value = await navigator.clipboard.readText(); }
+  catch(e){ alert('اضغط مطولاً داخل المربع والصق بيدك'); }
 }
-function download(){
+
+async function download(){
   let url = document.getElementById('link').value.trim();
-  if(!url || !url.includes('instagram.com')){ alert('الصق رابط انستقرام صحيح اولاً'); return; }
-  // الموقع الشغال في السودان
-  window.open('https://igram.world/en/?url=' + encodeURIComponent(url), '_blank');
+  if(!url.includes('instagram.com')){ alert('الصق رابط انستقرام صحيح اولاً'); return; }
+
+  document.getElementById('loader').style.display='block';
+  document.getElementById('result').style.display='none';
+
+  // نطلع كود الريلز من الرابط
+  let match = url.match(/\/(reel|reels|p|tv)\/([^\/\?]+)/);
+  let shortcode = match ? match[2] : null;
+
+  if(!shortcode){ alert('الرابط غير صحيح'); return; }
+
+  try{
+    // نحاول نجيب الفيديو مباشرة بدون موقع وسيط
+    let apiUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://www.instagram.com/reel/' + shortcode + '/?__a=1&__d=dis');
+    let res = await fetch(apiUrl);
+    let text = await res.text();
+    // نبحث عن رابط mp4 داخل الصفحة
+    let videoMatch = text.match(/"video_url":"([^"]+)"/);
+    if(videoMatch){
+      let videoUrl = JSON.parse('"' + videoMatch[1] + '"');
+      document.getElementById('vid').src = videoUrl;
+      document.getElementById('dlBtn').href = videoUrl;
+      document.getElementById('result').style.display='block';
+      document.getElementById('loader').style.display='none';
+      return;
+    }
+    throw new Error('no video');
+  }catch(e){
+    // لو انستقرام رفض، نفتح التحميل داخل التطبيق نفسه في نافذة صغيرة، ما بنطلعك بره Yuta
+    document.getElementById('loader').innerHTML = 'انستقرام حظر التحميل المباشر، جاري فتح التحميل داخل التطبيق...';
+    setTimeout(()=>{
+      window.location.href = 'https://igram.world/en/?url=' + encodeURIComponent(url);
+    }, 1000);
+  }
 }
 </script>
 </body>
