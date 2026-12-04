@@ -3,91 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YUUTA - يوتا | Jujutsu Kaisen</title>
+<title>Yuta - تحميل انستقرام</title>
 <style>
-body{margin:0;background:#0a0a12;color:white;font-family:Arial;text-align:center}
-header{padding:30px 15px;background:linear-gradient(135deg,#4c1d95,#7c3aed,#0a0a12)}
-header h1{font-size:38px;margin:10px 0;color:#c084fc}
-header p{color:#ddd;margin:0}
-.card{background:#1a1a2e;margin:15px;border-radius:15px;padding:20px}
-input{width:90%;padding:13px;border-radius:10px;border:1px solid #444;background:#222;color:white;font-size:16px;text-align:center}
-.btn{background:#a855f7;color:white;border:0;padding:13px 25px;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px;width:90%}
-.btn2{background:#222;color:#c084fc;border:1px solid #a855f7;padding:10px 20px;border-radius:10px;margin-top:10px}
-img{width:130px;height:130px;border-radius:50%;border:3px solid #a855f7;object-fit:cover}
-.footer{color:#fff;font-size:18px;font-weight:bold;padding:20px}
-#popup{position:fixed;bottom:20px;left:15px;right:15px;background:#fff;color:#111;border-radius:15px;padding:15px;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:999;text-align:right}
-#popup b{font-size:16px}
-#popup p{font-size:13px;color:#555;margin:5px 0 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pbtn{border:0;padding:10px 15px;border-radius:10px;font-weight:bold;font-size:15px}
-.yes{background:#a855f7;color:#fff}
-.no{background:#eee;color:#333;margin-right:10px}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#0f0f0f;color:#fff;text-align:center;padding:20px}
+.logo{font-size:55px;font-weight:900;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.box{background:#1c1c1c;padding:20px;border-radius:20px;max-width:450px;margin:20px auto}
+input{width:100%;padding:15px;border-radius:12px;border:none;outline:none;font-size:16px;text-align:left;direction:ltr}
+button{width:100%;padding:15px;border:none;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn-paste{background:#333;color:#fff}
+.btn-down{background:linear-gradient(45deg,#feda75,#d62976);color:#fff}
+small{color:#aaa;display:block;margin-top:15px;line-height:1.6}
 </style>
 </head>
 <body>
-<header>
-<img src="1796402187489.jpg">
-<h1>YUUTA - يوتا</h1>
-<p>حمل أي فيديو أو صورة أو ريلز من انستقرام ⚡</p>
-</header>
-<div class="card">
-<p>الصق رابط انستقرام هنا 👇</p>
-<input type="text" id="link" placeholder="https://www.instagram.com/...">
-<br>
-<button class="btn" onclick="download()">تحميل الآن 🚀</button>
-<br>
-<button class="btn2" onclick="checkClipboard()">📋 فحص الحافظة الآن</button>
-<br>
-<button class="btn2" onclick="document.getElementById('link').value=''">مسح الرابط</button>
-</div>
-<div class="card">
-<p>✨ سريع • مجاني • بدون تسجيل دخول</p>
-<p>جوجوتسو كايسن - Jujutsu Kaisen</p>
-<p style="font-size:13px;color:#aaa">بعد الضغط على تحميل، سيتم نسخ الرابط تلقائياً، الصقه في الموقع التالي</p>
-</div>
-<p class="footer">من صنع المطور 𝑶𝑴𝑨𝑹 𝑲.𝑯 👑</p>
+<div class="logo">Yuta</div>
+<p>حمّل فيديو وريلز انستقرام بدون علامة مائية</p>
 
-<div id="popup">
-<b>🔔 تم اكتشاف رابط فيديو!</b>
-<p id="popupLink">...</p>
-<button class="pbtn yes" onclick="yesDownload()">نعم، تحميل ✅</button>
-<button class="pbtn no" onclick="hidePopup()">لا، شكراً</button>
+<div class="box">
+<input id="link" placeholder="الصق رابط الانستقرام هنا...">
+<button class="btn-paste" onclick="paste()">📋 لصق من الحافظة</button>
+<button class="btn-down" onclick="download()">تحميل الآن 🚀</button>
+<small>شغال في السودان بدون VPN<br>اذا ما فتح معك، شغل تطبيق 1.1.1.1 مرة واحدة بس</small>
 </div>
 
 <script>
-let foundLink = "";
+async function paste(){
+  try{ document.getElementById('link').value = await navigator.clipboard.readText(); }catch(e){ alert('الصق بيدك، اضغط مطولاً داخل المربع'); }
+}
 function download(){
-let l=document.getElementById('link').value;
-if(!l){alert('الصق الرابط أولاً!');return;}
-// نسخ الرابط تلقائياً
-try{ navigator.clipboard.writeText(l); }catch(e){}
-alert('تم نسخ الرابط ✅\nالآن سينقلك لموقع التحميل، الصق الرابط هناك واضغط Download');
-// فتح في نفس الصفحة - لا صفحة بيضاء بعد الآن
-window.location.href='https://snapinsta.app/';
+  let url = document.getElementById('link').value.trim();
+  if(!url || !url.includes('instagram.com')){ alert('الصق رابط انستقرام صحيح اولاً'); return; }
+  // الموقع الشغال في السودان
+  window.open('https://igram.world/en/?url=' + encodeURIComponent(url), '_blank');
 }
-function showPopup(link){
-foundLink = link;
-document.getElementById('popupLink').innerText = link;
-document.getElementById('popup').style.display = 'block';
-document.getElementById('link').value = link;
-}
-function hidePopup(){ document.getElementById('popup').style.display='none'; }
-function yesDownload(){ hidePopup(); download(); }
-async function checkClipboard(){
-try{
-let text = await navigator.clipboard.readText();
-if(text && text.includes('instagram.com')){
-showPopup(text);
-}else{
-alert('لم نجد رابط انستقرام في الحافظة. انسخ الرابط أولاً ثم اضغط هنا.');
-}
-}catch(e){
-alert('اضغط "السماح" للوصول للحافظة، أو الصق الرابط يدوياً.');
-}
-}
-window.addEventListener('focus', ()=>{ setTimeout(checkClipboard, 500); });
-document.addEventListener('click', ()=>{ 
-  if(!window.checkedOnce){ window.checkedOnce=true; checkClipboard(); }
-}, {once:true});
 </script>
 </body>
 </html>
