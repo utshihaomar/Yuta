@@ -42,6 +42,7 @@ img{width:130px;height:130px;border-radius:50%;border:3px solid #a855f7;object-f
 <div class="card">
 <p>✨ سريع • مجاني • بدون تسجيل دخول</p>
 <p>جوجوتسو كايسن - Jujutsu Kaisen</p>
+<p style="font-size:13px;color:#aaa">بعد الضغط على تحميل، سيتم نسخ الرابط تلقائياً، الصقه في الموقع التالي</p>
 </div>
 <p class="footer">من صنع المطور 𝑶𝑴𝑨𝑹 𝑲.𝑯 👑</p>
 
@@ -57,7 +58,11 @@ let foundLink = "";
 function download(){
 let l=document.getElementById('link').value;
 if(!l){alert('الصق الرابط أولاً!');return;}
-window.open('https://snapinsta.app/?url='+encodeURIComponent(l),'_blank');
+// نسخ الرابط تلقائياً
+try{ navigator.clipboard.writeText(l); }catch(e){}
+alert('تم نسخ الرابط ✅\nالآن سينقلك لموقع التحميل، الصق الرابط هناك واضغط Download');
+// فتح في نفس الصفحة - لا صفحة بيضاء بعد الآن
+window.location.href='https://snapinsta.app/';
 }
 function showPopup(link){
 foundLink = link;
