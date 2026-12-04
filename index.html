@@ -3,47 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YUTA - يوتا | Jujutsu Kaisen</title>
+<title>YUUTA - يوتا | Jujutsu Kaisen</title>
 <style>
-body{margin:0;background:#0a0a12;color:white;font-family:sans-serif;text-align:center}
-header{padding:30px 15px;background:linear-gradient(180deg,#1a0033,#0a0a12);border-bottom:2px solid #a855f7}
-header h1{font-size:38px;margin:0;color:#c084fc}
-.card{background:#1a1a2e;margin:15px;border-radius:20px;padding:20px;border:1px solid #a855f7}
-.btn{background:#a855f7;color:white;border:0;padding:12px 20px;border-radius:30px;font-size:16px;width:100%;margin-top:10px}
-.btn2{background:#222;color:#c084fc;border:1px solid #c084fc;padding:10px;border-radius:30px;width:100%;margin-top:8px}
-img{width:110px;height:110px;border-radius:50%;border:3px solid #a855f7;object-fit:cover}
+body{margin:0;background:#0a0a12;color:white;font-family:Arial;text-align:center}
+header{padding:30px 15px;background:linear-gradient(135deg,#4c1d95,#7c3aed,#0a0a12)}
+header h1{font-size:38px;margin:10px 0;color:#c084fc}
+header p{color:#ddd;margin:0}
+.card{background:#1a1a2e;margin:15px;border-radius:15px;padding:20px}
+input{width:90%;padding:13px;border-radius:10px;border:1px solid #444;background:#222;color:white;font-size:16px;text-align:center}
+.btn{background:#a855f7;color:white;border:0;padding:13px 25px;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px;width:90%}
+.btn2{background:#222;color:#c084fc;border:1px solid #a855f7;padding:10px 20px;border-radius:10px;margin-top:10px}
+img{width:130px;height:130px;border-radius:50%;border:3px solid #a855f7;object-fit:cover}
+.footer{color:#888;font-size:13px;padding:20px}
 </style>
 </head>
 <body>
 <header>
+<img src="1796402187489.jpg">
 <h1>YUUTA - يوتا</h1>
-<p>تطبيق يوتا لاستنساخ التطبيقات</p>
-<p>⚡ طاقة ملعونة | Jujutsu Kaisen ⚡</p>
+<p>حمل أي فيديو أو صورة أو ريلز من انستقرام ⚡</p>
 </header>
+
 <div class="card">
-<img src="https://i.imgur.com/8Qm8Z7X.png">
-<h3>يوتا أوكوتسو - Yuta Okkotsu</h3>
-<p>مستوى خاص | مع ريكا - Rika</p>
-<button class="btn" onclick="alert('تم تفعيل الطاقة الملعونة!')">تفعيل الطاقة الملعونة</button>
+<p>الصق رابط انستقرام هنا 👇</p>
+<input type="text" id="link" placeholder="https://www.instagram.com/...">
+<br>
+<button class="btn" onclick="download()">تحميل الآن 🚀</button>
+<br>
+<button class="btn2" onclick="document.getElementById('link').value=''">مسح الرابط</button>
 </div>
+
 <div class="card">
-<h3>📱 واتساب</h3>
-<p>استنساخ واتساب - حساب ثاني</p>
-<button class="btn" onclick="alert('تم إنشاء نسخة واتساب')">استنساخ + Clone</button>
+<p>✨ سريع • مجاني • بدون تسجيل دخول</p>
+<p>جوجوتسو كايسن - Jujutsu Kaisen</p>
 </div>
-<div class="card">
-<h3>📸 انستقرام</h3>
-<p>استنساخ انستقرام - حساب ثاني</p>
-<button class="btn" onclick="alert('تم إنشاء نسخة انستقرام')">استنساخ + Clone</button>
-</div>
-<div class="card">
-<h3>🎮 ببجي موبايل</h3>
-<p>استنساخ اللعبة - حساب ثاني</p>
-<button class="btn" onclick="alert('تم إنشاء نسخة ببجي')">استنساخ + Clone</button>
-</div>
-<div class="card">
-<button class="btn2" onclick="alert('أضف تطبيق جديد')">+ إضافة تطبيق جديد</button>
-</div>
-<p style="color:#888;font-size:12px">YUTA App - مستوحى من Jujutsu Kaisen</p>
+
+<p class="footer">Made with ❤️ by YUUTA</p>
+
+<script>
+function download(){
+let l=document.getElementById('link').value;
+if(!l){alert('الصق الرابط أولاً!');return;}
+window.open('https://saveinsta.app/?url='+encodeURIComponent(l),'_blank');
+}
+</script>
 </body>
 </html>
